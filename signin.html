@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form</title>
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="avatar">
+      <img src="https://cdn-icons-png.flaticon.com/512/9187/9187604.png" alt="User Icon">
+    </div>
+
+    <form>
+      <div class="input-box">
+        <label><i class="fas fa-user"></i></label>
+        <input type="text" placeholder="Username" required>
+      </div>
+
+      <div class="input-box">
+        <label><i class="fas fa-lock"></i></label>
+        <input type="password" placeholder="Password" id="password" required>
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+      </div>
+
+      <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">LOGIN</button>
+    </form>
+  </div>
+
+  <script src="signin.js"></script>
+</body>
+</html>

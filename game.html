@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jump Game with 3 Obstacles</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #cde6f5;
+        }
+
+        #game {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+
+        #player {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            width: 60px;
+            height: 60px;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgS-n2sQr-KCWyFSxC0JZIo3mIzcryPASn94rcnMDJOY7lSEcdO0O_gfWgC1vlzIC-60A&usqp=CAU');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .obstacle {
+            position: absolute;
+            bottom: 50px;
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+        }
+
+        #obstacle1 {
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgk9Cxc8TQGB1z1n-tFViKFsZX7vpKVPzsLg&s');
+            animation: move1 2s linear infinite;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #obstacle2 {
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUfP99TX6JGotOGbGOvSUxWXNY0kQn_Tfi5A&s');
+            animation: move2 4s linear infinite;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        #obstacle3 {
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1ikumkKF12PQH6EkStAYSew6LbkEB6jTVbA&s');
+            animation: move3 6s linear infinite;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes move1 {
+            0% {
+                right: -60px;
+            }
+
+            100% {
+                right: 100vw;
+            }
+        }
+
+        @keyframes move2 {
+            0% {
+                right: -120px;
+            }
+
+            100% {
+                right: 100vw;
+            }
+        }
+
+        @keyframes move3 {
+            0% {
+                right: -180px;
+            }
+
+            100% {
+                right: 100vw;
+            }
+        }
+
+        #score {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game">
+        <div id="player"></div>
+        <div id="obstacle1" class="obstacle"></div>
+        <div id="obstacle2" class="obstacle"></div>
+        <div id="obstacle3" class="obstacle"></div>
+        <div id="score">Score: 0</div>
+    </div>
+
+    <script>
+        const player = document.getElementById("player");
+        const obstacles = document.querySelectorAll(".obstacle");
+        const scoreDisplay = document.getElementById("score");
+
+        let jumping = false;
+        let score = 0;
+
+        document.addEventListener("keydown", event => {
+            if (event.code === "Space" && !jumping) {
+                jump();
+            }
+        });
+
+        function jump() {
+            jumping = true;
+            let jumpHeight = 0;
+            const upInterval = setInterval(() => {
+                if (jumpHeight >= 150) {
+                    clearInterval(upInterval);
+                    const downInterval = setInterval(() => {
+                        if (jumpHeight <= 0) {
+                            clearInterval(downInterval);
+                            jumping = false;
+                        } else {
+                            jumpHeight -= 5;
+                            player.style.bottom = 50 + jumpHeight + "px";
+                        }
+                    }, 20);
+                } else {
+                    jumpHeight += 5;
+                    player.style.bottom = 50 + jumpHeight + "px";
+                }
+            }, 20);
+        }
+
+
+        setInterval(() => {
+            const playerRect = player.getBoundingClientRect();
+
+            obstacles.forEach(obstacle => {
+                const rect = obstacle.getBoundingClientRect();
+                if (
+                    playerRect.right > rect.left &&
+                    playerRect.left < rect.right &&
+                    playerRect.bottom > rect.top
+                ) {
+                    alert("Game Over! Your score: " + score);
+                    location.reload();
+                }
+            });
+
+            score++;
+            scoreDisplay.textContent = "Score: " + score;
+        }, 200);
+    </script>
+</body>
+
+</html>

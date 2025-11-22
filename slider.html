@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Slider with @keyframes</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #222;
+    }
+
+    .slider {
+      width: 600px;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .slides {
+      display: flex;
+      width: 400%;
+      animation: slide 12s infinite;
+    }
+
+    .slides img {
+      width: 600px;
+      height: 350px;
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(0); }
+      20%  { transform: translateX(0); }
+
+      25%  { transform: translateX(-600px); }
+      45%  { transform: translateX(-600px); }
+
+      50%  { transform: translateX(-1200px); }
+      70%  { transform: translateX(-1200px); }
+
+      75%  { transform: translateX(-1800px); }
+      95%  { transform: translateX(-1800px); }
+
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+    <div class="slides">
+      <img src="https://picsum.photos/id/1015/600/350" alt="Image 1">
+      <img src="https://picsum.photos/id/1016/600/350" alt="Image 2">
+      <img src="https://picsum.photos/id/1018/600/350" alt="Image 3">
+      <img src="https://picsum.photos/id/1020/600/350" alt="Image 4">
+    </div>
+  </div>
+</body>
+</html>

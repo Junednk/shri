@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mini Subway Surfers</title>
+    <style>
+        canvas {
+            background: #87CEEB;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="game" width="400" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+
+        let player = { x: 180, y: 500, w: 40, h: 40, color: "red" };
+        let obstacles = [];
+        let score = 0;
+        let gameOver = false;
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "ArrowLeft" && player.x > 60) player.x -= 60;
+            if (e.key === "ArrowRight" && player.x < 300) player.x += 60;
+        });
+
+        function spawnObstacle() {
+            let lanes = [60, 180, 300];
+            let lane = lanes[Math.floor(Math.random() * 3)];
+            obstacles.push({ x: lane, y: -40, w: 40, h: 40, color: "black" });
+        }
+
+        function update() {
+            if (gameOver) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw player
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.w, player.h);
+
+            // Draw obstacles
+            for (let o of obstacles) {
+                o.y += 5;
+                ctx.fillStyle = o.color;
+                ctx.fillRect(o.x, o.y, o.w, o.h);
+
+                // Collision
+                if (o.y + o.h > player.y && o.x === player.x) {
+                    gameOver = true;
+                    alert("Game Over! Score: " + score);
+                    document.location.reload();
+                }
+            }
+
+            // Remove passed obstacles & increase score
+            obstacles = obstacles.filter(o => o.y < canvas.height);
+            score++;
+            ctx.fillStyle = "black";
+            ctx.font = "20px Arial";
+            ctx.fillText("Score: " + score, 10, 20);
+        }
+
+        setInterval(update, 30);
+        setInterval(spawnObstacle, 1500);
+    </script>
+</body>
+
+</html>

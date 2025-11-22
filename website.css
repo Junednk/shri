@@ -1,0 +1,90 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(#81a7ed, white);
+}
+
+.hero-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 50px;
+  flex-wrap: wrap;
+}
+
+.text-content {
+  max-width: 500px; 
+  text-align: left;
+}
+
+.text-content h1 {
+  font-size: 48px;
+  color: #000000;
+}
+
+.text-content p {
+  font-size: 18px;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.text-content button {
+  padding: 12px 24px;
+  background-color: #0066ff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.note {
+  font-size: 12px;
+  margin-center: 5px;
+  color: gray;
+}
+
+.image-content {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.image-card {
+  position: relative;
+  width: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-aligm:left;
+}
+
+.image-card img {
+  width: 100%;
+  display: block;
+}
+
+.video-container {
+  display: flex;
+  gap: 300px;
+  flex-wrap: wrap;
+}
+
+video {
+  width: 80%;
+  max-width: 600px;
+  border-radius: 60px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.price-tag, .tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: white;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

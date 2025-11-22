@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./amazon.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://companieslogo.com/img/orig/AMZN_BIG.D-8fb0be81.png?t=1740113564" alt="" />
+        </div>
+        <div class="location">
+            <p class="firstparagraph">Deliver To</p>
+            <i class="fa-solid fa-location-dot"></i>india
+        </div>
+        <div class="searchbar">
+            <select name="" id="" class="selectoption">
+                <option value="">All Department</option>
+                <option value="">Arts & Crafts</option>
+                <option value="">ALL</option>
+                <option value="">ALL</option>
+            </select>
+            <input class="searchinput" type="text" placeholder="Search Amazon" />
+
+            <div class="searchicon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+        <div class="language">
+            <p>Eng</p>
+            <i class="fa fa-flag" aria-hidden="true"></i>
+        </div>
+        <div class="signin">
+            <p>Hello, Signin</p>
+            <p>Accounts & Lists</p>
+        </div>
+        <div class="signin">
+            <p>Returns &</p>
+            <p>Orders</p>
+        </div>
+        <div class="cartsection">
+            <i class="fa-solid fa-cart-shopping"></i>Cart
+        </div>
+    </nav>
+
+
+    <title>Image Slider</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; }
+
+    .slider {
+      position: relative;
+      max-width: 1500px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .slides {
+      display: flex;
+      width: 1500px;
+    }
+
+    img {
+      width: 1000px;
+      height: 400px;
+      vertical-align: center;
+    }
+
+    .dots {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .dot {
+      height: 1px;
+      width: 60px;
+      margin: 0 5px;
+      background-color: #090909;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.6s ease;
+    }
+
+    .active {
+      background-color: white;
+    }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: black;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      padding: 5px 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .arrow.left {
+      left: 8px;
+    }
+
+    .arrow.right {
+      right: 8px;
+    }
+  </style>
+</head>
+
+
+  <div class="slider">
+    <img class="slides" src="https://m.media-amazon.com/images/I/619geyiQI5L._SX3000_.jpg">
+    <img class="slides" src="https://m.media-amazon.com/images/I/81hIlE5xocL._SX3000_.jpg" alt="Slide 2">
+    <img class="slides" src="https://m.media-amazon.com/images/I/61Yx5-N155L._SX3000_.jpg" alt="Slide 3">
+  </div>
+   <div class="arrow left">&#10096;</div>
+    <div class="arrow right">&#10097;</div>
+
+  <div class="dots">
+    <span class="dot"></span> 
+    <span class="dot"></span> 
+    <span class="dot"></span> 
+  </div>
+
+  <script>
+    let index = 0;
+    showSlides();
+
+    function showSlides() {
+      const slides = document.getElementsByClassName("slides");
+      const dots = document.getElementsByClassName("dot");
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      index++;
+      if (index > slides.length) { index = 1 }    
+
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+
+      slides[index - 1].style.display = "block";     
+      dots[index - 1].className += " active";
+      setTimeout(showSlides, 3000); 
+    }
+  </script>
+    <div class="cardsection">
+        <div class="card">
+            <h1 class="heading">Eelectronics</h1>
+            <div class="cardimage"
+                style="background-image: url('https://images-eu.ssl-images-amazon.com/images/G/31/img21/CEPC/Tablets/Hero/Associatess/PC_CC_758x60810.5x._SY304_CB804957162_.jpg');">
+             
+            </div>
+
+
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Gaming CPU</h1>
+            <div class="cardimage"
+                style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBARfwOqg3NirT91_RK8jeJYi2Swvjb4T5iw&s');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Cushions & Pillows </h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/41MwW+LtyaL._AC_UL480_FMwebp_QL65_.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">GYM kit</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/G/31/img23/Sports/December/Weights_benches_Store/Brandimage/Kore/440X330.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">smart phones</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/41CDymsLqvL._SX300_SY300_QL70_FMwebp_.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Sports</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/51QsIn-sTAL.AC_SX250.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Home Decor</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/813Kzy7rfqL._AC_UL480_FMwebp_QL65_.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Kitchen essentials</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/41fDOzesUcL.AC_SX250.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">Furniture</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/G/31/IMG20/Furniture/2025/AugART25/Asset_29PC2.png');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        <div class="card">
+            <h1 class="heading">air cond</h1>
+            <div class="cardimage"
+                style="background-image: url('https://m.media-amazon.com/images/I/51Ov+jEqXNL._AC_UL480_QL65_.jpg');">
+             
+            </div>
+               <p class="seemore">
+                    <a href="https://www.amazon.in/">see more</a>
+                </p>
+        </div>
+        </div>
+    </div>
+
+
+ <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #fff;
+    }
+
+    .footer {
+      background-color: #232F3E;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .footer-column {
+      margin: 20px;
+      min-width: 200px;
+    }
+
+    .footer-column h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #ddd;
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-decoration: none;
+    }
+
+    .footer-column a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #3a4553;
+      background-color: #131A22;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .footer-bottom .logo {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+
+
+  <!-- Footer Section -->
+  <div class="footer">
+    <div class="footer-column">
+      <h3>Get to Know Us</h3>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">About Amazon</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Amazon Devices</a>
+      <a href="#">Amazon Science</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Make Money with Us</h3>
+      <a href="#">Sell products on Amazon</a>
+      <a href="#">Sell on Amazon Business</a>
+      <a href="#">Sell apps on Amazon</a>
+      <a href="#">Become an Affiliate</a>
+      <a href="#">Advertise Your Products</a>
+      <a href="#">Self-Publish with Us</a>
+      <a href="#">Host an Amazon Hub</a>
+      <a href="#">See More</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Amazon Payment Products</h3>
+      <a href="#">Amazon Business Card</a>
+      <a href="#">Shop with Points</a>
+      <a href="#">Reload Your Balance</a>
+      <a href="#">Amazon Currency Converter</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Let Us Help You</h3>
+      <a href="#">Amazon and COVID-19</a>
+      <a href="#">Your Account</a>
+      <a href="#">Your Orders</a>
+      <a href="#">Shipping Rates & Policies</a>
+      <a href="#">Returns & Replacements</a>
+      <a href="#">Manage Your Content and Devices</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="logo">
+      <img src="https://pngimg.com/uploads/amazon/amazon_PNG28.png" 
+           alt="Amazon Logo" width="100">
+    </div>
+    <footer id="contact">
+    <p><b>Contact me at:7090631398 Email:khazij47@gmail.com</b></p>
+    <p>© 2025 Juned Khazi | All Rights Reserved</p>
+  </footer>
+  </div>
+
+</body>
+</html>
